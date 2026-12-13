@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241044">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>تايه | كلمات تلامس القلب</title>
+<style>
+:root{--bg:#170b29;--panel:#2a1644;--gold:#f4c96b;--cream:#fff2d8;--muted:#cbbbdc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#32165b,#170b29 55%,#10071d);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:100px}
+header{padding:25px 20px 18px;text-align:center;background:radial-gradient(ellipse at top,#70429a 0%,transparent 70%)}
+.logo{font-size:42px;font-weight:900;color:var(--gold);letter-spacing:1px;text-shadow:0 3px 0 #4b286c}
+.tag{color:#f5dfb1;font-size:14px;margin-top:6px}
+main{max-width:620px;margin:auto;padding:0 16px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 14px}
+h2{font-size:18px;margin:0;color:var(--gold)}
+.small{font-size:12px;color:var(--muted)}
+.daily{border:1px solid #a87943;border-radius:22px;padding:22px 18px;background:linear-gradient(135deg,#fff0cc,#e7c27e);color:#311b3e;box-shadow:0 12px 28px #08031180;text-align:center}
+.daily .label{font-size:12px;color:#80552a;margin-bottom:12px}
+.quote{font-size:23px;font-weight:800;line-height:1.8}
+.author{font-size:13px;margin-top:10px;color:#6e4a32}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:14px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.action{background:#3b1d59;color:#fff2d8}
+.action.gold{background:#f2c56a;color:#30163e}
+.search{width:100%;margin:18px 0 13px;padding:14px 16px;border:1px solid #67458a;border-radius:14px;background:#241239;color:white;font-size:15px;outline:none}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:linear-gradient(145deg,#382052,#251339);border:1px solid #69468c;color:#fff0d2;padding:16px 10px;border-radius:16px;text-align:center}
+.cat span{display:block;font-size:23px;margin-bottom:7px}
+.cat.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.list{margin-top:20px}
+.item{background:#28163e;border:1px solid #4c3266;border-radius:16px;padding:15px;margin:10px 0}
+.item p{font-size:17px;line-height:1.8;margin:0}
+.item small{display:block;color:var(--muted);margin-top:8px}
+.item .actions{justify-content:flex-start;margin-top:12px}
+.item button{padding:8px 12px;font-size:12px}
+nav{position:fixed;bottom:58px;left:0;right:0;background:#1c0e2eeb;border-top:1px solid #50336b;display:flex;justify-content:space-around;padding:10px 5px;z-index:4}
+nav button{background:transparent;color:#d9c7eb;padding:5px 12px}
+nav button.active{color:var(--gold)}
+.ad{position:fixed;bottom:0;left:0;right:0;height:58px;background:#fff7e9;color:#321b42;display:flex;align-items:center;justify-content:center;gap:10px;border-top:2px solid #e4bc65;font-size:12px;z-index:5}
+.ad b{font-size:14px}.ad em{font-style:normal;background:#6a2bc2;color:white;border-radius:20px;padding:6px 12px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+@media(min-width:600px){header{padding-top:34px}.quote{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="logo">تايه ✦</div><div class="tag">كلمات تلامس القلب وتُضيء الطريق</div></header>
+<main>
+ <div class="topline"><h2 id="sectionTitle">كلمة اليوم</h2><span class="small">مساحة للحكمة والجمال</span></div>
+ <section class="daily">
+  <div class="label">✦ اقتباس اليوم ✦</div>
+  <div class="quote" id="dailyQuote">لا تقِس الطريق بطوله، بل بالأثر الجميل الذي تتركه فيه.</div>
+  <div class="author" id="dailyAuthor">— من خواطر تايه</div>
+  <div class="actions">
+   <button class="action gold" onclick="randomQuote()">اقتباس عشوائي 🎲</button>
+   <button class="action" onclick="shareText(dailyQuote.textContent+' '+dailyAuthor.textContent)">مشاركة ↗</button>
+  </div>
+ </section>
+ <input class="search" id="search" placeholder="ابحث عن حكمة أو كلمة..." oninput="renderList()">
+ <section class="categories" id="categories">
+  <button class="cat active" data-cat="الكل" onclick="chooseCat(this)"><span>✧</span>كل المحتوى</button>
+  <button class="cat" data-cat="حكم ودرر" onclick="chooseCat(this)"><span>📜</span>حكم ودرر</button>
+  <button class="cat" data-cat="أقوال مأثورة" onclick="chooseCat(this)"><span>❝</span>أقوال مأثورة</button>
+  <button class="cat" data-cat="نصائح للحياة" onclick="chooseCat(this)"><span>💡</span>نصائح للحياة</button>
+  <button class="cat" data-cat="شعر عربي" onclick="chooseCat(this)"><span>🪶</span>شعر عربي</button>
+  <button class="cat" data-cat="خواطر جميلة" onclick="chooseCat(this)"><span>♡</span>خواطر جميلة</button>
+  <button class="cat" data-cat="مقولات ملهمة" onclick="chooseCat(this)"><span>✦</span>مقولات ملهمة</button>
+ </section>
+ <section class="list" id="list"><div class="topline"><h2>مختارات تايه</h2><span class="small" id="count"></span></div><div id="items"></div></section>
+</main>
+<nav>
+ <button class="active" onclick="showHome(this)">الرئيسية</button>
+ <button onclick="showFavorites(this)">♡ المفضلة</button>
+ <button onclick="focusSearch()">⌕ البحث</button>
+</nav>
+<div class="ad"><b>مساحة إعلانية</b><span>سيظهر الإعلان هنا في النسخة المنشورة</span><em>إعلان</em></div>
+<script>
+const quotes=[
+{c:"حكم ودرر",q:"لا تقِس الطريق بطوله، بل بالأثر الجميل الذي تتركه فيه.",a:"من خواطر تايه"},
+{c:"حكم ودرر",q:"من عرف قيمة وقته، عرف قيمة حياته.",a:"حكمة"},
+{c:"أقوال مأثورة",q:"الأفعال أصدق من الأقوال، والوفاء يظهر عند المواقف.",a:"قول مأثور"},
+{c:"نصائح للحياة",q:"لا تجعل رأي الآخرين أعلى صوتاً من قناعتك ما دمت لا تؤذي أحداً.",a:"نصيحة"},
+{c:"نصائح للحياة",q:"ابدأ بما تستطيع، فخطوة صغيرة كل يوم تصنع فرقاً كبيراً.",a:"نصيحة"},
+{c:"شعر عربي",q:"وما نيلُ المطالبِ بالتمنّي، ولكن تُؤخذُ الدنيا غِلابا",a:"أحمد شوقي"},
+{c:"خواطر جميلة",q:"بعض الكلمات وطن، وبعض الصمت حكاية لا يفهمها إلا القلب.",a:"من خواطر تايه"},
+{c:"مقولات ملهمة",q:"لا تنتظر الظروف المثالية؛ اصنع من المتاح بداية.",a:"مقولة ملهمة"},
+{c:"حكم ودرر",q:"القلوب الطيبة لا تُنسى، حتى وإن غابت.",a:"حكمة"},
+{c:"شعر عربي",q:"إذا غامرتَ في شرفٍ مرومِ، فلا تقنعْ بما دونَ النجومِ",a:"المتنبي"}
+];
+let selected="الكل",favorites=JSON.parse(localStorage.getItem("taieh-favs")||"[]"),favMode=false;
+const dailyQuote=document.getElementById("dailyQuote"),dailyAuthor=document.getElementById("dailyAuthor");
+function setDaily(){let n=Math.floor(Date.now()/86400000)%quotes.length;dailyQuote.textContent=quotes[n].q;dailyAuthor.textContent="— "+quotes[n].a}
+function randomQuote(){let x=quotes[Math.floor(Math.random()*quotes.length)];dailyQuote.textContent=x.q;dailyAuthor.textContent="— "+x.a}
+function chooseCat(btn){document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));btn.classList.add("active");selected=btn.dataset.cat;favMode=false;document.getElementById("sectionTitle").textContent=selected==="الكل"?"كل المحتوى":selected;renderList()}
+function renderList(){let term=document.getElementById("search").value.trim();let arr=quotes.map((x,i)=>({...x,i})).filter(x=>(selected==="الكل"||x.c===selected)&&(!favMode||favorites.includes(x.i))&&(!term||(x.q+x.a+x.c).includes(term)));document.getElementById("count").textContent=arr.length+" مقولة";document.getElementById("items").innerHTML=arr.length?arr.map(x=>`<article class="item"><p>${x.q}</p><small>${x.c} · ${x.a}</small><div class="actions"><button class="action" onclick="toggleFav(${x.i})">${favorites.includes(x.i)?"♥ محفوظة":"♡ حفظ"}</button><button class="action" onclick="shareText(${JSON.stringify(x.q+" — "+x.a)})">مشاركة ↗</button></div></article>`).join(""):'<div class="empty">لا توجد نتائج هنا حالياً.</div>'}
+function toggleFav(i){favorites.includes(i)?favorites=favorites.filter(x=>x!==i):favorites.push(i);localStorage.setItem("taieh-favs",JSON.stringify(favorites));renderList()}
+function showFavorites(btn){favMode=true;selected="الكل";document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById("sectionTitle").textContent="مقولاتي المفضلة";renderList()}
+function showHome(btn){favMode=false;selected="الكل";document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById("sectionTitle").textContent="كل المحتوى";renderList()}
+function focusSearch(){document.getElementById("search").focus();document.getElementById("search").scrollIntoView({behavior:"smooth",block:"center"})}
+async function shareText(t){if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(t);alert("تم نسخ النص لمشاركته") }else{alert(t)}}
+setDaily();renderList();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
