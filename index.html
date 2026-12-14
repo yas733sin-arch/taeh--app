@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07131f">
+<meta name="description" content="FLIPPER AI - منصة تداول تجريبية للعملات الرقمية">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>FLIPPER AI</title>
 <style>
 :root{--bg:#07131f;--panel:#0e2030;--panel2:#10283a;--line:#1d3a4d;--text:#eef8fb;--muted:#91aab8;--teal:#20d6c2;--green:#31d69a;--red:#ff667d;--gold:#f5c76b}
@@ -102,5 +107,6 @@ document.getElementById('analyzeBtn').onclick=()=>{
 };
 render();
 </script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>
